@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Angka: Penjumlahan 0–9</title>
+<meta name="claude:search" content="Permainan kartu penjumlahan angka 0 sampai 9 untuk siswa. Pemain masuk dengan nama dan kelas, mengetik jawaban, dan punya 3 nyawa. Latarnya bernuansa matematika dengan papan judul Petualangan Angka.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--meja:#1d6b52;--tepi:#124636;--kartu:#fffdf7;--tinta:#1c2b4a;--merah:#d63a4a;--emas:#ffcc4d;--teks:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--meja:#124434;--tepi:#08251c;--kartu:#f1ede2}}
+:root[data-theme="dark"]{color-scheme:dark;--meja:#124434;--tepi:#08251c;--kartu:#f1ede2}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' font-family='sans-serif' font-size='34' fill='%23fff' fill-opacity='.2'%3E%3Ctext x='15' y='45'%3E+%3C/text%3E%3Ctext x='85' y='35'%3E7%3C/text%3E%3Ctext x='145' y='70'%3E%3D%3C/text%3E%3Ctext x='45' y='105'%3E3+5%3C/text%3E%3Ctext x='150' y='140'%3E%CF%80%3C/text%3E%3Ctext x='20' y='170'%3E%C3%97%3C/text%3E%3Ctext x='95' y='185'%3E9%3C/text%3E%3Cpath d='M110 120l25-40 25 40z' fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='3'/%3E%3C/svg%3E"),radial-gradient(circle,var(--meja),var(--tepi));color:var(--teks);min-height:100vh;display:grid;place-items:center;padding:16px;text-align:center}
+main{width:100%;max-width:520px}
+[hidden]{display:none!important}
+h1{font-size:2.4rem;margin-bottom:6px}
+form{background:var(--kartu);color:var(--tinta);border-radius:18px;padding:22px;margin-top:20px;text-align:left;display:grid;gap:8px}
+input{font:inherit;font-size:1.1rem;padding:11px;border:2px solid var(--tinta);border-radius:10px;background:#fff;color:#1c2b4a;width:100%}
+button{font:inherit;cursor:pointer}
+.utama{font-weight:600;font-size:1.2rem;padding:12px 24px;border:0;border-radius:12px;background:var(--emas);color:#1c2b4a;margin-top:8px}
+button:focus-visible,input:focus-visible{outline:4px solid var(--emas);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+#nyawa{font-size:2rem;color:#ff6b78;white-space:nowrap}
+#siapa{overflow-wrap:anywhere}
+.soal{display:flex;justify-content:center;align-items:center;gap:10px;margin:24px 0;font-size:2.4rem;font-weight:700}
+.kartu{background:var(--kartu);color:var(--tinta);width:min(34vw,150px);aspect-ratio:5/7;border-radius:14px;position:relative;box-shadow:0 8px 0 #0004;display:grid;place-content:center;animation:balik .35s}
+.kartu.merah{color:var(--merah)}
+.kartu b{position:absolute;top:6px;left:10px;font-size:1.8rem;line-height:1}
+.pip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;font-size:1.5rem;font-weight:400;margin-top:18px}
+@keyframes balik{from{transform:rotateY(90deg)}}
+.pilihan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pilihan button{background:var(--kartu);color:var(--tinta);border:4px solid transparent;border-radius:12px;aspect-ratio:5/7;font-size:2rem;font-weight:700;box-shadow:0 5px 0 #0004}
+.pilihan button.benar{background:#bff0c4;border-color:#168a3a}
+.pilihan button.salah{background:#ffc9ce;border-color:var(--merah)}
+#pesan{min-height:2.8em;margin-top:18px;font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){.kartu{animation:none}}
+.angka{font-size:clamp(4rem,20vw,6rem);line-height:1}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+fieldset input{width:auto;margin-right:6px}
+#jawabForm{background:none;padding:0;margin:8px 0 0;display:flex;gap:10px;justify-content:center}
+#isian{width:120px;font-size:2rem;text-align:center}
+#isian.benar{background:#bff0c4}
+#isian.salah{background:#ffc9ce}
+#jawabForm .utama{margin:0}
+.papan{background:#173f33;border:8px solid #b9803f;border-radius:14px;padding:12px;margin-bottom:16px;box-shadow:0 6px 0 #0004;color:#fff}
+.papan h1{font-size:clamp(1.7rem,8vw,2.4rem)}
+#jejak{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0 6px}
+#jejak span{border:2px solid #fff8;border-radius:5px;font-size:.8rem;line-height:1.6}
+#jejak .ok{background:#168a3a}
+#jejak .no{background:#d63a4a}
+section:not([hidden]){background:#0b2a20e6;border-radius:18px;padding:16px}
+#musik{background:#fff2;color:#fff;border:2px solid #fff8;border-radius:10px;padding:8px 14px;min-height:44px;margin-top:6px}
+button,input{touch-action:manipulation}
+.utama{min-height:48px}
+@media (max-width:480px){
+  body{padding:8px;place-items:start center}
+  .papan{padding:8px;margin-bottom:8px;border-width:5px}
+  section:not([hidden]){padding:12px}
+  .soal{margin:12px 0;gap:8px}
+  .kartu{width:min(30vw,120px)}
+  #jejak{gap:3px;font-size:.9rem}
+  #pesan{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="papan">
+  <h1>Petualangan Angka</h1>
+  <p>Penjumlahan bilangan cacah 0–9</p>
+  <div id="progres" hidden>
+    <div id="jejak" aria-hidden="true"></div>
+    <p id="ke"></p>
+    <p id="waktu"></p>
+    <button type="button" id="musik">🔊 Musik nyala</button>
+  </div>
+</div>
+<section id="masuk">
+  <form id="form">
+    <label for="nama">Nama</label>
+    <input id="nama" maxlength="30" required autocomplete="off">
+    <label for="kelas">Kelas</label>
+    <input id="kelas" maxlength="10" required autocomplete="off" placeholder="Contoh: 2A">
+    <fieldset><legend>Waktu mengerjakan</legend>
+      <label><input type="radio" name="waktu" value="bebas" checked>Tak terbatas (latihan)</label>
+      <label><input type="radio" name="waktu" value="60">1 menit (tantangan)</label>
+    </fieldset>
+    <button class="utama">Mulai bermain</button>
+  </form>
+</section>
+<section id="main" hidden>
+  <header>
+    <div><div id="siapa"></div><div>Nilai: <strong id="skor">0</strong></div></div>
+    <div id="nyawa" role="img"></div>
+  </header>
+  <p>Jumlahkan dua kartu. Kamu punya 3 nyawa.</p>
+  <div class="soal"><div class="kartu" id="k1"></div>+<div class="kartu" id="k2"></div></div>
+  <label for="isian">Ketik jawabanmu</label>
+  <form id="jawabForm">
+    <input id="isian" type="number" inputmode="numeric" min="0" max="18" required>
+    <button class="utama" id="kirim">Jawab</button>
+  </form>
+  <p id="pesan" aria-live="polite"></p>
+</section>
+<section id="habis" hidden>
+  <h1 id="judul"></h1>
+  <p id="hasil" style="font-size:1.3rem;margin:12px 0"></p>
+  <button class="utama" id="ulang">Login ulang</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let nama,kelas,nyawa,skor,jawab,soalLama,riwayat=[];
+const TOTAL=20;
+const acak=n=>Math.floor(Math.random()*n);
+const tampil=id=>{['masuk','main','habis'].forEach(s=>$(s).hidden=s!==id);$('progres').hidden=id==='masuk'};
+function status(){
+  $('jejak').innerHTML=Array.from({length:TOTAL},(_,i)=>i<riwayat.length?(riwayat[i]?'<span class="ok">✓</span>':'<span class="no">✗</span>'):`<span>${i+1}</span>`).join('');
+  $('ke').textContent=`Sudah dikerjakan ${riwayat.length} dari ${TOTAL} soal`;
+  $('skor').textContent=skor;
+  $('nyawa').textContent='♥'.repeat(nyawa)+'♡'.repeat(3-nyawa);
+  $('nyawa').setAttribute('aria-label','Nyawa tersisa '+nyawa);
+}
+function kartu(el,n){
+  el.innerHTML=`<span class="angka">${n}</span>`;
+  el.style.animation='none';el.offsetWidth;el.style.animation='';
+}
+function soal(){
+  let a,b;
+  do{a=acak(10);b=acak(10)}while(a+','+b===soalLama);
+  soalLama=a+','+b;jawab=a+b;
+  kartu($('k1'),a);kartu($('k2'),b);
+  $('pesan').textContent='';
+  $('isian').value='';$('isian').className='';
+  $('isian').readOnly=$('kirim').disabled=false;
+  setTimeout(()=>$('isian').focus(),0);
+}
+$('jawabForm').onsubmit=e=>{
+  e.preventDefault();
+  if($('isian').value==='')return;
+  const v=Number($('isian').value),[a,b]=soalLama.split(',');
+  $('isian').readOnly=$('kirim').disabled=true;
+  $('isian').focus();
+  $('isian').className=v===jawab?'benar':'salah';
+  riwayat.push(v===jawab);
+  if(v===jawab){skor+=5;$('pesan').textContent='Benar! +5 nilai'}
+  else{nyawa--;$('pesan').textContent=`Belum tepat. ${a} + ${b} = ${jawab}. Nyawa berkurang satu.`}
+  status();
+  setTimeout(()=>{
+    if(nyawa>0&&riwayat.length<TOTAL&&sisa!==0)return soal();
+    akhir();
+  },v===jawab?900:2200);
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  nama=$('nama').value.trim();kelas=$('kelas').value.trim();
+  if(!nama||!kelas)return;
+  nyawa=3;skor=0;riwayat=[];mulaiWaktu();
+  $('siapa').textContent=nama+', kelas '+kelas;
+  status();soal();tampil('main');ketuk=0;mainkan();
+};
+$('ulang').onclick=()=>{$('form').reset();tampil('masuk');$('nama').focus()};
+let pewaktu,sisa=null;
+function tampilWaktu(){
+  $('waktu').textContent=sisa===null?'Waktu: tak terbatas':`Waktu: ${Math.floor(sisa/60)}:${String(sisa%60).padStart(2,'0')}`;
+  $('waktu').style.color=sisa!==null&&sisa<=10?'#ff8a94':'';
+}
+function mulaiWaktu(){
+  clearInterval(pewaktu);
+  sisa=document.querySelector('[name=waktu]:checked').value==='bebas'?null:60;
+  tampilWaktu();
+  if(sisa===null)return;
+  pewaktu=setInterval(()=>{
+    sisa--;tampilWaktu();
+    if(sisa<=0){clearInterval(pewaktu);sisa=0;if(!$('isian').readOnly)akhir()}
+  },1000);
+}
+function akhir(){
+  clearInterval(pewaktu);
+  const lulus=skor>=85,telat=sisa===0&&nyawa>0&&riwayat.length<TOTAL;
+  $('judul').textContent=lulus?'Selamat! 🎉':'Tetap semangat! 💪';
+  $('hasil').textContent=lulus
+    ?`Kompetensi Kak ${nama} telah teruji. Nilaimu ${skor}.`
+    :`Kak ${nama}, nilaimu ${skor}. ${telat?'Waktu habis. ':nyawa?'':'Nyawamu habis. '}Ayo coba lagi, kamu pasti bisa!`;
+  tampil('habis');
+  hentikan();
+  $('isian').blur();
+}
+let audio,putar,ketuk=0,bisu=false;
+const melodi=[
+  523,659,784,880,784,659,784,0, 880,1047,880,784,659,587,659,0,
+  784,784,880,1047,1175,1047,880,0, 784,880,784,659,587,659,523,0,
+  1047,0,880,1047,1175,1319,1175,1047, 880,0,784,880,1047,880,784,0,
+  659,784,880,784,659,587,523,587, 659,784,659,587,523,0,523,0];
+const iringan=[523,440,392,523,523,440,587,523];
+function desis(d,keras){
+  const n=audio.createBufferSource(),b=audio.createBuffer(1,audio.sampleRate*d,audio.sampleRate),x=b.getChannelData(0);
+  for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);
+  const g=audio.createGain();g.gain.value=keras;
+  n.buffer=b;n.connect(g).connect(audio.destination);n.start();
+}
+let gaung;
+function nada(f,d,jenis,keras,tunda=0,gema=false){
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+tunda;
+  o.type=jenis;o.frequency.value=f;
+  g.gain.setValueAtTime(keras,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d);
+  if(gema){
+    if(!gaung){
+      gaung=audio.createDelay();gaung.delayTime.value=.25;
+      const u=audio.createGain();u.gain.value=.4;
+      gaung.connect(u).connect(gaung);u.connect(audio.destination);
+    }
+    g.connect(gaung);
+  }
+}
+function hentikan(){clearInterval(putar)}
+function mainkan(){
+  hentikan();
+  if(bisu)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    putar=setInterval(()=>{
+      const i=ketuk++%melodi.length,m=melodi[i],akar=iringan[Math.floor(i/8)];
+      if(m){nada(m,.6,'sine',.11);nada(m*2.76,.15,'sine',.03)}
+      if(i%2)nada((m||akar)*2,.2,'sine',.025);
+      if(i%8===4)for(let k=0;k<7;k++){nada(akar,.07,'triangle',.07,k*.055);nada(akar*2,.07,'triangle',.04,k*.055)}
+      if(i%4===0){nada(akar/4,.9,'sine',.28,0,true);nada(akar/2,.7,'triangle',.1,0,true)}
+      if(i%16===0){nada(65,2.2,'sine',.3,0,true);nada(98,1.6,'sine',.12,0,true)}
+      if([0,3,6,8,11,14].includes(i%16))nada(110,.14,'sine',.28);
+      if([2,4,10,12,13,15].includes(i%16))desis(.05,.1);
+    },170);
+  }catch(e){}
+}
+$('musik').onclick=()=>{
+  bisu=!bisu;
+  $('musik').textContent=bisu?'🔇 Musik mati':'🔊 Musik nyala';
+  if(bisu)hentikan();else if(!$('main').hidden)mainkan();
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)hentikan();else if(!$('main').hidden)mainkan();
+});
+</script>
+</body>
+</html>
